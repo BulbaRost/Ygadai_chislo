@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            background: -webkit-linear-gradient(90deg, #724e3b, #528453);
+            background: linear-gradient(90deg, #724e3b, #528453);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            flex-flow: column;
+            font-family: Arial, Helvetica, sans-serif;
+            gap: 20px;
+        }
+
+        button {
+            background-color: rgb(89, 78, 131);
+            color: rgb(35, 184, 171);
+            font-size: 20px;
+        }
+
+        div {
+            border: 2px solid rgb(162, 163, 85);
+            padding: 10px;
+            border-radius: 10px;
+            color: rgb(35, 184, 171);
+            font-size: 20px;
+        }
+
+        input {
+            font-size: 20px;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        h1 {
+            color: rgba(113, 193, 207, 0.918);
+        }
+
+        h3 {
+            color: rgba(113, 193, 207, 0.918);
+            margin: 0;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Угадай число</h1>
+    <div>
+        <h3>Настройки</h3>
+        <label>Минимальное:</label>
+        <input id="sem" type="number" value="1"><br>
+
+        <label>Максимальное:</label>
+        <input id="vosem" type="number" value="10"><br>
+        <label>Попытки:</label>
+        <input id="devat" type="number" value="3">
+    </div>
+    <div>
+        <input id="odin" type="number" disabled>
+        <button id="dva">Загадать число</button>
+        <button id="tri" disabled>Проверить</button>
+        <p id="chetiri"></p>
+        <p id="piat"></p>
+        <p id="shest"></p>
+    </div>
+
+    <script>
+        let odin, dva, tri, chetiri, piat, shest, sem, vosem, devat
+        odin = document.getElementById("odin")
+        dva = document.getElementById("dva")
+        tri = document.getElementById("tri")
+        chetiri = document.getElementById("chetiri")
+        piat = document.getElementById("piat")
+        shest = document.getElementById("shest")
+        sem = document.getElementById("sem")
+        vosem = document.getElementById("vosem")
+        devat = document.getElementById("devat")
+
+        let chislo, max, min, popitki
+        dva.onclick = function () { // действия при нажатии на загадать число
+            max = Number(vosem.value)
+            min = Number(sem.value)
+            popitki = Number(devat.value)
+            console.log(min, max, popitki)
+            
+            chislo = Math.floor(
+                Math.random() * (max - min + 1)
+            ) + min;
+
+            chetiri.textContent = "Загадано число от 1 до 10"
+            odin.disabled = false
+            tri.disabled = false
+            dva.disabled = true
+            console.log(chislo)
+
+            piat.textContent = ""
+            shest.textContent = ""
+            odin.value = ""
+        }
+
+        tri.onclick = function () {  // действия при нажатии на проверить
+            popitki = popitki - 1
+            if (odin.value == chislo) {
+                piat.textContent = "Вы угадали!"
+                dva.disabled = false
+                odin.disabled = true
+                tri.disabled = true
+                shest.textContent = ""
+                return
+            }
+            else {
+                piat.textContent = `Неверно. Осталось ${popitki} попыток`
+                if (chislo < odin.value) {
+                    shest.textContent = "Загаданное число меньше"
+                }
+                else {
+                    shest.textContent = "Загаданное число больше"
+                }
+            }
+
+
+
+            if (popitki == 0) {
+                piat.textContent = "У вас не осталось попыток"
+                odin.disabled = true
+                tri.disabled = true
+                dva.disabled = false
+            }
+
+        }
+
+    </script>
+</body>
+
+</html>
